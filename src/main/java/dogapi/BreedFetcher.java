@@ -2,25 +2,28 @@ package dogapi;
 
 import java.util.List;
 
-/**
- * Interface for the service of getting sub breeds of a given dog breed.
- */
 public interface BreedFetcher {
 
     /**
-     * Fetch the list of sub breeds for the given breed.
-     * @param breed the breed to fetch sub breeds for
-     * @return list of sub breeds for the given breed
-     * @throws BreedNotFoundException if the breed does not exist
+     * Returns a list of sub-breeds for the given breed.
+     *
+     * @param breed the name of the breed
+     * @return a list of sub-breed names (empty if none exist)
+     * @throws BreedNotFoundException if the breed is not found or cannot be fetched
      */
-    List<String> getSubBreeds(String breed);
+    List<String> getSubBreeds(String breed) throws BreedNotFoundException;
 
-
-    // TODO Task 4: make this a checked exception and update any other code as needed.
-    // a class defined in an interface is public AND static
-    class BreedNotFoundException extends RuntimeException {
+    /**
+     * Exception class for when a breed cannot be found.
+     * This is a checked exception.
+     */
+    class BreedNotFoundException extends Exception {
         public BreedNotFoundException(String breed) {
             super("Breed not found: " + breed);
+        }
+
+        public BreedNotFoundException(String message, Throwable cause) {
+            super(message, cause);
         }
     }
 }
